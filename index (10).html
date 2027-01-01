@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frená el tema</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Special+Elite&display=swap">
+<style>
+:root{color-scheme:dark}
+body{margin:auto;max-width:480px;min-height:100vh;padding:16px;box-sizing:border-box;background:linear-gradient(160deg,#3b1d8f,#120a33) fixed;color:#fff;font:18px system-ui,sans-serif;text-align:center}
+h1{font-size:34px;font-weight:900;text-shadow:0 3px 0 #ff4f79}
+button,input{font:inherit;width:100%;box-sizing:border-box;padding:15px;margin:6px 0;border:0;border-radius:18px}
+button{background:#ffd23f;color:#1a0d45;font-weight:800;box-shadow:0 4px 0 #0006}
+button:active{transform:translateY(3px);box-shadow:none}
+input{background:#fff;color:#000}
+.grilla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grilla button{margin:0;padding:8px;background:#ffffff18;color:#fff;font-size:14px}
+img{width:100%;border-radius:12px;display:block}
+.tapa{max-width:240px;margin:auto}
+.freno{position:fixed;inset:0;margin:0;width:100%;height:100%;border-radius:0;z-index:1;font-size:44px;color:#fff;background:radial-gradient(circle,#ff4f79,#7b1fa2)}
+.freno:active{transform:none}
+.freno:disabled{background:#333}
+.abajo{position:fixed;left:16px;right:16px;bottom:16px;display:flex;gap:10px;z-index:2}
+#qr{background:#fff;padding:10px;width:160px;margin:auto}
+h1{font-size:40px;background:linear-gradient(90deg,#ffd23f,#ff4f79,#5ee7ff,#ffd23f);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:brillo 6s linear infinite}
+@keyframes brillo{to{background-position:300%}}
+button{background:linear-gradient(135deg,#ffe56b,#ffb300)}
+.grilla button{background:#ffffff18;border:2px solid #ffffff33}
+.freno{background:radial-gradient(circle,#ff4f79,#7b1fa2)}
+.freno:disabled{background:#333}
+#app{position:relative}
+.nota{position:fixed;bottom:-50px;font-style:normal;pointer-events:none;z-index:3;opacity:.45;animation:sube linear infinite}
+@keyframes sube{to{transform:translateY(-115vh) rotate(360deg)}}
+.vinilo{width:150px;height:150px;border-radius:50%;margin:auto;display:grid;place-items:center;font-size:40px;background:radial-gradient(circle,#ff4f79 0 30%,transparent 31%),repeating-radial-gradient(#111 0 4px,#333 5px 6px);box-shadow:0 0 35px #ff4f79aa;animation:gira 5s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.barras{display:flex;justify-content:center;align-items:flex-end;gap:7px;height:80px;margin-top:24px}
+.barras b{width:12px;border-radius:6px;background:#ffd23f;animation:salta .8s ease-in-out infinite alternate}
+@keyframes salta{from{height:12px}to{height:80px}}
+.puesto{background:#ffffff1c;border-radius:14px;padding:10px;margin:6px 0;font-weight:700}
+.mural{position:fixed;inset:-15%;z-index:-2;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-content:start;opacity:.35;animation:pasea 30s ease-in-out infinite alternate}
+.mural img{aspect-ratio:1}
+@keyframes pasea{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(-8deg) translateY(-12%)}}
+.luces{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#120a3366,#120a33ee)}
+.luces:before,.luces:after{content:"";position:absolute;top:-10%;left:0;width:45%;height:90%;background:linear-gradient(#ff4f79aa,transparent);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);transform-origin:top;animation:foco 5s ease-in-out infinite alternate}
+.luces:after{left:55%;background:linear-gradient(#5ee7ffaa,transparent);animation-delay:-5s}
+@keyframes foco{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
+body{background:#1b1410}
+h1,h2,h3,button{font-family:'Permanent Marker',cursive}
+h1{background:none;color:#fff;animation:none;text-shadow:3px 3px 0 #e0245e}
+#app{background:#14100ee6;border:3px dashed #f4e9d0;border-radius:8px;padding:12px;margin:90px 6px 40px}
+#app:empty{display:none}
+button{background:#f4e9d0;color:#17110d;border-radius:4px;box-shadow:4px 4px 0 #e0245e}
+.grilla button{background:#f4e9d0;color:#17110d;border:0}
+.freno{background:#e0245ecc;color:#fff;box-shadow:none}
+.mural{grid-template-columns:repeat(3,1fr);gap:4px;opacity:1;inset:-8% -6%}
+.mural figure,.tira figure{margin:0;background:#f4e9d0;padding:6px 6px 0;color:#17110d;font:13px 'Permanent Marker',cursive;box-shadow:0 5px 12px #000a;transform:rotate(-5deg)}
+.mural figure:nth-child(even),.tira figure:nth-child(even){transform:rotate(6deg)}
+.mural img,.tira img{height:auto;aspect-ratio:1;object-fit:cover;border-radius:0}
+.luces{background:#0003}
+.tira{display:flex;gap:10px;overflow-x:auto;padding:12px 4px}
+.tira figure{flex:0 0 130px}
+body{background:#3a2a1c;font-family:'Special Elite',monospace;color:#2a1a0e}
+button,input{font-family:'Special Elite',monospace;border-radius:2px}
+h1,h2,h3{font-family:'Rye',serif;color:#7a1f12;text-shadow:none;letter-spacing:1px}
+#app{background:#d9bd8c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)' opacity='.22'/%3E%3C/svg%3E");border:0;border-radius:2px;box-shadow:0 8px 25px #000c;transform:rotate(-.6deg)}
+#app:before{content:"";position:absolute;top:-12px;left:35%;width:30%;height:26px;background:#eadfbfcc;transform:rotate(3deg)}
+button,.grilla button{background:#2a1a0e;color:#f0e2c0;border:2px solid #2a1a0e;box-shadow:3px 3px 0 #7a1f12}
+input{background:#f0e2c0;border:2px solid #2a1a0e}
+.puesto{background:none;border-radius:0;border-bottom:2px dashed #2a1a0e}
+.freno,.freno:disabled{background:#7a1f12e6;color:#f0e2c0;border:14px double #f0e2c0;border-radius:0;font-family:'Rye',serif}
+.freno:disabled{background:#333e}
+.vinilo,.barras{display:none}
+.mural{display:flex;gap:8px;inset:0 -4%;overflow:hidden;animation:none;opacity:1;transform:none;filter:sepia(.45) contrast(1.1)}
+.col{flex:1;height:max-content;animation:rueda 40s linear infinite}
+.col:nth-child(2){animation-direction:reverse;animation-duration:30s}
+.col:nth-child(3){animation-duration:35s}
+.col figure{margin-bottom:14px}
+@keyframes rueda{to{transform:translateY(-50%)}}
+#app button{background:#7a1f12;color:#f4e6c4;border:0;outline:2px dashed #f4e6c488;outline-offset:-7px;box-shadow:0 5px 0 #3d0f09;font:19px 'Rye',serif;padding:17px 14px}
+#app button:active{transform:translateY(5px);box-shadow:none}
+#app button.Bien{background:#3f5a2a;box-shadow:0 5px 0 #1f2d14}
+#app button.Mal{background:#2a1a0e;box-shadow:0 5px 0 #000}
+#app .grilla button{background:#f4e9d0;color:#2a1a0e;outline:0;box-shadow:3px 5px 8px #0007;font:15px 'Special Elite',monospace;transform:rotate(-1.5deg)}
+#app .grilla button:nth-child(even){transform:rotate(1.5deg)}
+#app button.freno{background:#7a1f12ee;outline:3px dashed #f4e6c4;outline-offset:-22px;box-shadow:none;font-size:42px;transform:none}
+#app button.freno:disabled{background:#333e}
+#app input{background:transparent;border:0;border-bottom:3px solid #2a1a0e;border-radius:0;text-align:center;color:#2a1a0e;font-size:21px}
+input::placeholder{color:#6b5336}
+#qr{background:#fff;border:8px solid #f4e9d0;box-shadow:0 5px 12px #0008;transform:rotate(2deg)}
+img.tapa{border:10px solid #f4e9d0;border-radius:0;box-sizing:border-box}
+.votos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0}
+.votos span{padding:8px 12px;font-weight:700;border:3px double;transform:rotate(-4deg);animation:cae .25s ease-out}
+.votos span:nth-child(even){transform:rotate(4deg)}
+.votos .si{color:#2f4a1c}.votos .no{color:#7a1f12}
+@keyframes cae{from{scale:2.5;opacity:0}}
+.sello{position:fixed;top:35%;left:8%;right:8%;z-index:5;pointer-events:none;padding:18px;background:#f4e9d0;border:10px double;transform:rotate(-9deg);box-shadow:0 10px 30px #000a;animation:cae .25s ease-in}
+.sello b{display:block;font:44px 'Rye',serif}.sello small{font-size:20px}
+.sello.si{color:#2f4a1c}.sello.no{color:#7a1f12;animation:cae .25s ease-in,tiembla .3s .25s 2}
+@keyframes tiembla{25%{translate:-10px}75%{translate:10px}}
+body{background:#161616}
+.mural{filter:none}
+#app{background-color:#f3ead7}
+h1,h2,h3{color:#c8261b}
+#app button{background:#1f5f8b;box-shadow:0 5px 0 #103349}
+#app button:nth-of-type(3n+2){background:#c8261b;box-shadow:0 5px 0 #6e140e}
+#app button:nth-of-type(3n){background:#e3a21a;color:#1a1208;box-shadow:0 5px 0 #8a6010}
+#app button.Bien{background:#2e7d32;color:#fff}
+#app button.Mal{background:#c8261b;color:#fff}
+#app .grilla button:nth-child(n){background:#fffdf6;color:#161616;box-shadow:3px 5px 8px #0007}
+#app button.freno{background:#c8261bee;color:#fff}
+#app button.freno:disabled{background:#333e}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head><body><main id="app"></main>
+<script>
+const G={"Rock nacional":["Soda Stereo","Los Redondos","Charly García","Andrés Calamaro","La Renga","Fito Páez","Los Piojos"],
+"Urbana":["Duki","Trueno","Nicki Nicole","Wos","Bizarrap","Emilia","Maria Becerra"],
+"Reggaetón":["Daddy Yankee","Bad Bunny","Don Omar","Karol G","J Balvin","Wisin & Yandel","Feid"],
+"Trap":["Duki","Khea","YSY A","Neo Pistea","Bad Bunny","Anuel AA","Eladio Carrion","C.R.O"],
+"Clásicos 80":["Michael Jackson|Billie Jean","a-ha|Take On Me","Madonna|Like a Virgin","Queen|I Want to Break Free","Cyndi Lauper|Girls Just Want","Soda Stereo|Persiana Americana","Virus|Wadu","Los Abuelos de la Nada|Mil Horas","Europe|The Final Countdown","Charly García|Demoliendo Hoteles","Guns N|Sweet Child","Wham|Wake Me Up"],
+"Clásicos 90":["Nirvana|Smells Like Teen Spirit","Backstreet Boys|I Want It That Way","Britney Spears|Baby One More Time","Spice Girls|Wannabe","Oasis|Wonderwall","Soda Stereo|De Música Ligera","Rodrigo|Soy Cordobés","Shakira|Antología","Los Fabulosos Cadillacs|Matador","Ricky Martin|La Vida Loca","Andrés Calamaro|Flaca","Eiffel 65|Blue"],
+"Clásicos 2000":["Daddy Yankee|Gasolina","Beyoncé|Crazy in Love","Miranda|Don","Shakira|Hips","Black Eyed Peas|I Gotta Feeling","Rihanna|Umbrella","Don Omar|Dile","The Killers|Mr. Brightside","Airbag|Cae el Sol","Eminem|Without Me","Belanova|Rosa Pastel","Lady Gaga|Poker Face"],
+"Clásicos 2010":["Luis Fonsi|Despacito","Mark Ronson|Uptown Funk","Ed Sheeran|Shape of You","Adele|Rolling in the Deep","Carly Rae Jepsen|Call Me Maybe","One Direction|What Makes You Beautiful","Maluma|Felices los 4","Tan Biónica|Ciudad Mágica","J Balvin|Ginza","Pharrell Williams|Happy","Avicii|Wake Me Up","Paulo Londra|Adán y Eva"],
+"Populares hoy":[]};
+const app=document.getElementById('app'),audio=new Audio(),PRE='frenaeltema-';
+let host=false,sala='',yo='host',S,envio,conns={},temas=[],usados=[],actual,buscado='',aviso='';
+const tapa=x=>(x.artworkUrl100||'').replace('100x100','300x300');
+const nombre=x=>x.trackName+' – '+x.artistName;
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function el(tag,txt,fn){const e=document.createElement(tag);e.textContent=txt||'';if(txt=='Bien'||txt=='Mal')e.className=txt;if(fn)e.onclick=fn;app.append(e);return e}
+function limpiar(t){app.textContent='';el('h1',t)}
+function campo(ph){const i=el('input');i.placeholder=ph;i.maxLength=30;return i}
+
+function inicio(){const cod=(new URLSearchParams(location.search).get('sala')||'').toUpperCase();
+limpiar('Frená el tema');el('div').className='vinilo';tira();const n=campo('Tu nombre'),c=campo('Código de sala');c.value=cod;
+el('button','Unirme',()=>n.value.trim()&&c.value.trim()&&unirme(n.value.trim(),c.value.trim().toUpperCase()));
+el('p','o creá una sala:');
+el('button','Con anfitrión',()=>crear('anf'));
+el('button','Juegan todos',()=>n.value.trim()?crear('todos',n.value.trim()):alert('Escribí tu nombre'))}
+
+function crear(modo,n){host=true;limpiar('Creando sala...');
+sala=Array.from({length:4},()=>'ABCDEFGHJKLMNPRSTUVWXYZ'[Math.random()*23|0]).join('');
+S={modo,fase:'lobby',jug:{},votos:{},bloq:{}};
+if(n)S.jug.host={n,p:0,on:true};
+const p=new Peer(PRE+sala);
+p.on('open',ver);
+p.on('error',e=>{if(!Object.keys(conns).length){limpiar('No se pudo crear la sala');el('p',e.type);el('button','Volver',()=>location.reload())}});
+p.on('disconnected',()=>p.reconnect());
+p.on('connection',c=>{c.on('data',m=>accion(c.peer,m,c));
+c.on('close',()=>{delete conns[c.peer];if(S.jug[c.peer])S.jug[c.peer].on=false;contar();enviar()})})}
+
+function unirme(n,cod){sala=cod;limpiar('Conectando...');el('button','Cancelar',()=>location.reload());
+const p=new Peer();
+p.on('error',()=>{limpiar('No encontré la sala '+cod);el('button','Volver',()=>location.reload())});
+p.on('open',id=>{yo=id;const c=p.connect(PRE+cod);
+envio=m=>c.send(m);
+c.on('open',()=>c.send({a:'entrar',n}));
+c.on('data',d=>{S=d;ver()});
+c.on('close',()=>{limpiar('Se cortó la conexión');el('button','Volver a entrar',()=>location.reload())})})}
+
+const mandar=m=>host?accion('host',m):envio(m);
+function accion(id,m,c){
+if(m.a=='entrar'){conns[id]=c;const viejo=Object.keys(S.jug).find(k=>!S.jug[k].on&&S.jug[k].n==m.n);
+S.jug[id]={n:String(m.n).slice(0,30),p:viejo?S.jug[viejo].p:0,on:true};if(viejo)delete S.jug[viejo]}
+if(m.a=='freno'&&S.fase=='sonando'&&S.jug[id]&&!S.bloq[id]){audio.pause();S.fase='voto';S.quien=id;S.votos={}}
+if(m.a=='voto'&&S.fase=='voto'&&S.modo=='todos'&&id!=S.quien){S.votos[id]=m.v;contar()}
+enviar()}
+function contar(){if(!S||S.fase!='voto'||S.modo!='todos')return;
+const v=Object.keys(S.jug).filter(k=>k!=S.quien&&S.jug[k].on);
+if(v.length&&v.every(k=>k in S.votos))resolver()}
+function resolver(bien){if(S.fase!='voto')return;
+if(bien===undefined){const v=Object.values(S.votos);bien=v.filter(x=>x).length>v.length/2}
+const v=Object.values(S.votos);
+S.res={k:Date.now(),ok:bien,n:S.jug[S.quien].n,si:v.filter(x=>x).length,no:v.filter(x=>!x).length};
+if(host)sonido(bien);
+if(bien){S.jug[S.quien].p++;revelar('¡Punto para '+S.jug[S.quien].n+'!')}
+else{S.bloq[S.quien]=true;
+if(Object.keys(S.jug).every(k=>S.bloq[k]||!S.jug[k].on))revelar('Nadie acertó');
+else{S.msg='No era, sigue la música';S.fase='sonando';audio.play().catch(()=>{});enviar()}}}
+function revelar(msg){audio.pause();S.fase='fin';S.msg=msg;S.tema=nombre(actual);S.img=tapa(actual);enviar()}
+function enviar(){Object.values(conns).forEach(c=>c.open&&c.send(S));ver()}
+
+function tocar(t){actual=t||temas.find(x=>!usados.includes(x));
+if(!actual){usados=[];actual=temas[0]}
+usados.push(actual);S.fase='sonando';S.bloq={};S.msg=S.tema='';
+audio.src=actual.previewUrl;audio.play().catch(()=>{});enviar()}
+function buscar(art){return new Promise(ok=>{const [autor,tema]=art.split('|');const cb='cb'+Math.random().toString(36).slice(2),s=document.createElement('script');
+const fin=r=>{clearTimeout(reloj);window[cb]=()=>{};s.remove();ok(r)};
+const reloj=setTimeout(()=>fin([]),8000),q=art.replace('Los Redondos','Patricio Rey').replace('|',' ');
+window[cb]=d=>{const l=d.results.filter(x=>x.previewUrl&&norm(x.artistName+' '+x.trackName).includes(norm(q.split(' ')[0]))&&(!tema||norm(x.trackName).includes(norm(tema))&&norm(x.artistName).includes(norm(autor))));fin(tema?l.slice(0,1):l)};
+s.onerror=()=>fin([]);
+s.src='https://itunes.apple.com/search?media=music&entity=song&country=AR&limit=25&term='+encodeURIComponent(q)+'&callback='+cb;
+document.body.append(s)})}
+async function populares(){try{const d=await(await fetch('https://itunes.apple.com/ar/rss/topsongs/limit=50/json')).json();
+return d.feed.entry.map(e=>({trackName:e['im:name'].label,artistName:e['im:artist'].label,artworkUrl100:e['im:image'].at(-1).label,previewUrl:e.link.find(l=>(l.attributes.type||'').startsWith('audio'))?.attributes.href})).filter(x=>x.previewUrl)}catch{return[]}}
+async function cargar(lista){aviso='Cargando música...';ver();
+const r=lista.length?(await Promise.all(lista.map(buscar))).flat():await populares(),vistos={};
+temas=mix(r).filter(x=>!vistos[nombre(x)]&&(vistos[nombre(x)]=1));usados=[];
+aviso=temas.length?temas.length+' temas listos':'No encontré temas';ver()}
+
+function elegirMusica(){el('p','Elegí la música:');
+const z=el('div');z.className='grilla';Object.keys(G).forEach(g=>z.append(el('button',g,()=>cargar(G[g]))));
+const i=campo('Artista o canción');i.value=buscado;i.oninput=()=>buscado=i.value;
+el('button','Buscar',()=>buscado.trim()&&cargar([buscado.trim()]));
+el('p',aviso);
+if(!temas.length)return;
+el('button','Poner uno al azar',()=>tocar());
+if(S.modo=='anf'){el('p','O tocá un disco:');const g=el('div');g.className='grilla';
+temas.forEach(t=>{const c=el('button',(usados.includes(t)?'Ya sonó: ':'')+nombre(t),()=>tocar(t)),i=new Image();i.src=tapa(t);i.loading='lazy';c.prepend(i);g.append(c)})}
+else el('button','Poner uno al azar',()=>tocar())}
+
+let ultimo,listos;
+const efectos=['bien','mal'].map(n=>{const a=new Audio(n+'.mp3');a.onerror=()=>{a.onerror=null;a.src=n+'.wav'};return a});
+addEventListener('pointerdown',()=>{if(listos)return;listos=true;efectos.forEach(a=>{a.muted=true;a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false;listos=false})})});
+function sonido(ok){const a=efectos[ok?0:1];a.volume=.25;a.currentTime=0;a.play().catch(()=>{});clearTimeout(a.corte);a.corte=setTimeout(()=>a.pause(),2500)}
+function sello(){const x=S.res;if(!x||x.k==ultimo)return;ultimo=x.k;
+const d=document.createElement('div');d.className='sello '+(x.ok?'si':'no');
+d.innerHTML='<b></b><small></small>';d.firstChild.textContent=x.ok?'¡TEMAZO!':'¡NI AHÍ!';
+d.lastChild.textContent=x.n+(x.si+x.no?' · '+x.si+' a '+x.no:'');document.body.append(d);setTimeout(()=>d.remove(),1400)}
+function ver(){const f=S.fase,q=S.jug[S.quien];
+limpiar(f=='lobby'?'Sala '+sala:f=='sonando'?'Suena la música':f=='voto'?'¡Frenó '+q.n+'!':S.msg);
+if(f=='lobby'){if(host){const d=el('div');d.id='qr';
+new QRCode(d,{text:location.href.split('?')[0]+'?sala='+sala,width:160,height:160});
+el('p','Escaneen el QR o entren al link y pongan el código '+sala);elegirMusica()}
+else el('p','Esperando que empiece...')}
+if(f=='sonando'){if(S.msg)el('p',S.msg);
+if(S.jug[yo]){const b=el('button',S.bloq[yo]?'Esperá el próximo':'¡Tocá para frenar!',()=>mandar({a:'freno'}));b.className='freno';const e=document.createElement('div');e.className='barras';
+for(let k=0;k<9;k++){const x=document.createElement('b');x.style.animationDelay=-k*.27+'s';e.append(x)}b.append(e);b.disabled=!!S.bloq[yo]}
+if(host){const z=el('div');z.className='abajo';z.append(el('button','Reanudar',()=>{if(audio.ended)audio.currentTime=0;audio.play()}),el('button','Nadie sabe',()=>revelar('Era este')))}}
+if(f=='voto'){el('p','Que responda en voz alta');
+if(S.modo=='anf'){if(host){const r=el('button','Ver respuesta',()=>r.textContent=nombre(actual));
+el('button','Bien',()=>resolver(true));el('button','Mal',()=>resolver(false))}
+else el('p','Decide el anfitrión')}
+else{if(yo!=S.quien){el('p',yo in S.votos?'Votaste '+(S.votos[yo]?'Bien':'Mal')+' (podés cambiarlo)':'¿Estuvo bien?');
+el('button','Bien',()=>mandar({a:'voto',v:true}));el('button','Mal',()=>mandar({a:'voto',v:false}))}
+const z=el('div');z.className='votos';
+for(const [k,x] of Object.entries(S.votos)){const c=document.createElement('span');c.className=x?'si':'no';c.textContent=(S.jug[k]?.n||'?')+': '+(x?'¡Sí!':'¡Nah!');z.append(c)}
+if(host)el('button','Cerrar votación',()=>resolver())}}
+if(f=='voto')el('div').className='vinilo';
+if(f=='fin'){const i=el('img');i.src=S.img;i.className='tapa';el('h2',S.tema);if(host)elegirMusica()}
+sello();
+el('h3','Puntaje');
+Object.values(S.jug).sort((a,b)=>b.p-a.p).forEach((j,k)=>el('div',(k+1)+'. '+j.n+': '+j.p+(j.on?'':' (desconectado)')).className='puesto')}
+let fotos=[];
+function foto([src,txt]){const f=document.createElement('figure'),i=new Image();i.src=src;f.append(i,txt);return f}
+function tira(){if(!fotos.length)return;const t=el('div');t.className='tira';mix(fotos).slice(0,8).forEach(x=>t.append(foto(x)))}
+async function mural(){const m=document.createElement('div');m.className='mural';document.body.append(m);
+const bandas="Soda Stereo|Queen|The Beatles|Charly García|Patricio Rey y sus Redonditos de Ricota|Michael Jackson|Duki|Shakira|Nirvana|Daddy Yankee|Fito Páez|Madonna|Los Fabulosos Cadillacs|The Rolling Stones|AC/DC|Metallica|Guns N' Roses|Pink Floyd|Led Zeppelin|Ramones|The Cure|Oasis|U2|Andrés Calamaro|Luis Alberto Spinetta|Sumo (banda)|Virus (banda)|La Renga|Los Piojos|Babasónicos|Miranda!|Airbag (banda)|Bad Bunny|Karol G|Trueno|Wos|Nicki Nicole|Bizarrap|David Bowie|Bob Marley|Red Hot Chili Peppers|Coldplay|Taylor Swift|Don Omar";
+let w=[];try{const d=await(await fetch('https://es.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pilicense=any&pithumbsize=330&pilimit=50&titles='+encodeURIComponent(bandas))).json();
+w=Object.values(d.query.pages).filter(p=>p.thumbnail).map(p=>[p.thumbnail.source,p.title.startsWith('Patricio')?'Los Redondos':p.title.split(' (')[0]])}catch{}
+fotos=w.concat((await populares()).slice(0,10).map(x=>[tapa(x),x.artistName]));if(!fotos.length)return;
+const u=mix(fotos),n=Math.ceil(u.length/3);
+for(let c=0;c<3;c++){const col=document.createElement('div');col.className='col';const q=u.slice(c*n,(c+1)*n),base=q.length?q:u;
+[...base,...base].forEach(x=>col.append(foto(x)));m.append(col)}
+const v=app.querySelector('.vinilo');if(v&&!app.querySelector('.tira')){tira();v.after(app.lastChild)}}
+mural();
+inicio();
+</script></body></html>
