@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frená el tema</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#24135f;color:#fff;font:18px system-ui,sans-serif;text-align:center;padding:16px;max-width:480px;margin:auto}
+h1{font-size:40px;margin:12px 0;font-weight:900}
+button,input{font:inherit;width:100%;box-sizing:border-box;padding:16px;margin:6px 0;border:0;border-radius:12px}
+button{background:#ffd23f;color:#1a0d45;font-weight:700}
+button:disabled{opacity:.35}
+input{background:#fff;color:#000}
+.disco{width:230px;height:230px;border-radius:50%;margin:16px auto;background:repeating-radial-gradient(#111 0 5px,#2b2b2b 6px 7px);display:grid;place-items:center;font-weight:900;font-size:24px}
+.gira{border:6px dashed #ff4f79;animation:g 4s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+.gira span{animation:g 4s linear infinite reverse}
+</style></head><body><main id="app"></main>
+<script>
+const G={"Rock nacional":["Soda Stereo","Los Redondos","Charly García","Andrés Calamaro","La Renga","Los Fabulosos Cadillacs","Fito Páez","Los Piojos"],
+"Urbana":["Duki","Trueno","Nicki Nicole","Wos","Bizarrap","Emilia","Maria Becerra","Tiago PZK"],
+"Reggaetón":["Daddy Yankee","Bad Bunny","Don Omar","Karol G","J Balvin","Wisin & Yandel","Feid","Ozuna"]};
+const audio=new Audio(),app=document.getElementById('app');
+let modo,temas=[],usados=[],t,n=2,puntos=[],bloq=[],frenado;
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function el(tag,txt,fn,padre=app){const e=document.createElement(tag);e.textContent=txt;if(fn)e.onclick=fn;padre.append(e);return e}
+function limpiar(titulo){app.textContent='';el('h1',titulo)}
+function inicio(){audio.pause();limpiar('Frená el tema');
+el('button','Con director',()=>{modo='dir';generos()});
+el('button','Juegan todos',()=>{modo='todos';jugadores()})}
+function jugadores(){limpiar('¿Cuántos juegan?');[2,3,4].forEach(x=>el('button',x,()=>{n=x;generos()}))}
+function generos(){limpiar('Elegí la música');
+Object.keys(G).forEach(g=>el('button',g,()=>cargar(G[g])));
+const i=el('input','');i.placeholder='O escribí un artista';
+el('button','Jugar con ese artista',()=>i.value.trim()&&cargar([i.value.trim()]));
+el('button','Volver',inicio)}
+function buscar(artista){return new Promise(ok=>{
+const cb='cb'+Math.random().toString(36).slice(2),s=document.createElement('script');
+const fin=r=>{clearTimeout(reloj);window[cb]=()=>{};s.remove();ok(r)};
+const reloj=setTimeout(()=>fin([]),8000);
+window[cb]=d=>fin(d.results.filter(x=>x.previewUrl&&norm(x.artistName).includes(norm(artista).replace('los redondos','redondit'))));
+s.onerror=()=>fin([]);
+s.src='https://itunes.apple.com/search?media=music&entity=song&country=AR&limit=25&term='+encodeURIComponent(artista.replace('Los Redondos','Patricio Rey'))+'&callback='+cb;
+document.body.append(s)})}
+async function cargar(lista){limpiar('Cargando...');
+const r=await Promise.all(lista.map(buscar));
+const vistos={};temas=mix(r.flat()).filter(x=>!vistos[x.trackName]&&(vistos[x.trackName]=1));
+if(temas.length<4){limpiar('No encontré temas');el('button','Probar otra vez',generos);return}
+usados=[];puntos=Array(n).fill(0);
+limpiar('¡Listo!');el('button','Reproducir primer tema',ronda)}
+function ronda(){if(usados.length==temas.length)usados=[];
+t=temas.find(x=>!usados.includes(x));usados.push(t);bloq=[];sonar(true)}
+function sonar(desdeCero){frenado=false;if(desdeCero)audio.src=t.previewUrl;
+audio.play().catch(()=>{});
+limpiar(modo=='dir'?'Tocá el disco':'¡El primero toca!');
+const d=el('div','');d.className='disco gira';el('span','♪',null,d);
+if(modo=='dir'){d.onclick=frenar}else puntos.forEach((p,i)=>el('button',`Jugador ${i+1} (${p} pts)`,()=>responder(i)).disabled=!!bloq[i]);
+el('button','Repetir fragmento',()=>{audio.currentTime=0;audio.play()});
+el('button','Nadie sabe',()=>revelar('Era este'));
+el('button','Salir',inicio)}
+const nombre=x=>x.trackName+' – '+x.artistName;
+function frenar(){audio.pause();limpiar('¡Frenado!');
+const r=el('button','Ver respuesta (solo director)',()=>r.textContent=nombre(t));
+el('button','Acertó',()=>revelar('¡Bien!'));
+el('button','No acertó, sigue la música',()=>sonar(false))}
+function responder(i){if(frenado)return;frenado=true;audio.pause();limpiar('Responde jugador '+(i+1));
+const otros=mix(temas.filter(x=>x!=t)).slice(0,3);
+mix([t,...otros]).forEach(x=>el('button',nombre(x),()=>{
+if(x==t){puntos[i]++;revelar('¡Punto para el jugador '+(i+1)+'!')}
+else{bloq[i]=true;bloq.filter(Boolean).length==n?revelar('Nadie acertó'):sonar(false)}}))}
+function revelar(msg){audio.pause();limpiar(msg);el('p',nombre(t));
+if(modo=='todos')el('p',puntos.map((p,i)=>`J${i+1}: ${p}`).join('   '));
+el('button','Siguiente tema',ronda);el('button','Salir',inicio)}
+inicio();
+</script></body></html>
