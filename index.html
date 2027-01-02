@@ -193,13 +193,24 @@ s.src='https://itunes.apple.com/search?media=music&entity=song&country=AR&limit=
 document.body.append(s)})}
 async function populares(){try{const d=await(await fetch('https://itunes.apple.com/ar/rss/topsongs/limit=50/json')).json();
 return d.feed.entry.map(e=>({trackName:e['im:name'].label,artistName:e['im:artist'].label,artworkUrl100:e['im:image'].at(-1).label,previewUrl:e.link.find(l=>(l.attributes.type||'').startsWith('audio'))?.attributes.href})).filter(x=>x.previewUrl)}catch{return[]}}
-async function cargar(lista){aviso='Cargando música...';ver();
-const r=lista.length?(await Promise.all(lista.map(buscar))).flat():await populares(),vistos={};
+let guardadas={};
+fetch('canciones.json',{cache:'no-cache'}).then(x=>x.json()).then(d=>guardadas=d).catch(()=>{});
+async function generar(){const out={},fallas=[];
+for(const [g,l] of Object.entries(G)){if(!l.length)continue;out[g]=[];
+for(const a of l){limpiar('Generando...');el('p',g+': '+a.split('|').join(' '));
+let r=[];for(let k=0;k<2&&!r.length;k++){r=await buscar(a);await new Promise(ok=>setTimeout(ok,3500))}
+if(!r.length)fallas.push(a);
+out[g].push(...r.map(({trackName,artistName,artworkUrl100,previewUrl})=>({trackName,artistName,artworkUrl100,previewUrl})))}}
+limpiar('Listo');Object.entries(out).forEach(([g,l])=>el('p',g+': '+l.length));
+if(fallas.length)el('p','Sin resultados: '+fallas.join(', '));
+const d=el('a','Descargar canciones.json');d.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:'application/json'}));d.download='canciones.json'}
+async function cargar(lista,g){aviso='Cargando música...';ver();
+const r=guardadas[g]?.length?guardadas[g]:lista.length?(await Promise.all(lista.map(buscar))).flat():await populares(),vistos={};
 temas=mix(r).filter(x=>!vistos[nombre(x)]&&(vistos[nombre(x)]=1));usados=[];
 aviso=temas.length?temas.length+' temas listos':'No encontré temas';ver()}
 
 function elegirMusica(){el('p','Elegí la música:');
-const z=el('div');z.className='grilla';Object.keys(G).forEach(g=>z.append(el('button',g,()=>cargar(G[g]))));
+const z=el('div');z.className='grilla';Object.keys(G).forEach(g=>z.append(el('button',g,()=>cargar(G[g],g))));
 const i=campo('Artista o canción');i.value=buscado;i.oninput=()=>buscado=i.value;
 el('button','Buscar',()=>buscado.trim()&&cargar([buscado.trim()]));
 el('p',aviso);
@@ -253,6 +264,5 @@ const u=mix(fotos),n=Math.ceil(u.length/3);
 for(let c=0;c<3;c++){const col=document.createElement('div');col.className='col';const q=u.slice(c*n,(c+1)*n),base=q.length?q:u;
 [...base,...base].forEach(x=>col.append(foto(x)));m.append(col)}
 const v=app.querySelector('.vinilo');if(v&&!app.querySelector('.tira')){tira();v.after(app.lastChild)}}
-mural();
-inicio();
+if(new URLSearchParams(location.search).has('generar'))generar();else{mural();inicio()}
 </script></body></html>
